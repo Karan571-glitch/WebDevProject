@@ -1,26 +1,282 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* =======================
+   BASE
+======================= */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background-color: #FFF5F7;
+  color: #3A1D2B;
+}
+
+/* =======================
+   HEADER / NAVBAR
+======================= */
+
+header {
+  background: #3F1D2B;
+  padding: 14px 32px;
+  box-shadow: 0 8px 20px rgba(63, 29, 43, 0.25);
+}
+
+header a {
+  color: #FCE7F3;
+  font-weight: 500;
+  margin-left: 18px;
+}
+
+header a:hover {
+  color: #F9A8D4;
+  text-decoration: none;
+}
+
+/* =======================
+   TYPOGRAPHY
+======================= */
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #9D174D;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #BE185D;
+}
+
+.center-title {
+  text-align: center;
+}
+
+/* =======================
+   LAYOUT
+======================= */
+
+.main-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* =======================
+   CARDS
+======================= */
+
+/* =======================
+   CARDS
+======================= */
+
+.card {
+  background: #FFFFFF;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Add Entry only */
+.add-entry-card {
+  background: #FFFFFF;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid #FBCFE8;
+  box-shadow: 0 18px 40px rgba(190, 24, 93, 0.18);
+}
+
+
+/* =======================
+   FORM
+======================= */
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #6B0F2E;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  resize: none;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #EC4899;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+
+.primary-btn {
+  background: #7C2D4E;
+  color: #FFFFFF;
+  padding: 10px 26px;
+  border-radius: 12px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(124, 45, 78, 0.4);
+  transition: all 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: #9D174D;
+  transform: translateY(-1px);
+}
+
+/* Save row */
+.save-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.secondary-btn {
+  display: inline-block;
+  background: #7A2E4E;          /* muted plum */
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(122, 46, 78, 0.25);
+  transition: all 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background: #6A2744;
+  transform: translateY(-1px);
+}
+
+
+/* =======================
+   ENTRY CARDS
+======================= */
+
+.entry-card {
+  background: #FFFFFF;
+  border: 1px solid #FBCFE8;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(190, 24, 93, 0.1);
+}
+
+.entry-card p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.entry-note {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+
+  /* text handling */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.entry-note strong {
+  color: #9D174D;   
+  display: block;
+  margin-bottom: 4px;
+}
+
+.entry-note div {
+  color: #1F2937;   
+}
+
+
+
+/* =======================
+   TODAY CARD
+======================= */
+
+.today-card {
+  display: flex;
+  gap: 32px;
+}
+
+.today-left {
+  flex: 1;
+  font-size: 14px;
+}
+
+.today-right {
+  flex: 1;
+}
+
+/* =======================
+   MOOD BADGES
+======================= */
+
+.mood-badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* Mood Colors */
+
+.mood-happy {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.mood-excited {
+  background: #FFEDD5;
+  color: #9A3412;
+}
+
+.mood-sad {
+  background: #F3E8FF;
+  color: #6B21A8;
+}
+
+.mood-tired {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.mood-stressed {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.mood-default {
+  background: #FBCFE8;
+  color: #831843;
+}
+
+/* =======================
+   GRID
+======================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
 }
